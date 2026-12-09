@@ -357,7 +357,7 @@ const TG_BOT='blokflow_bot';
 let H=48,HS=0,HE=1440;try{const z=+localStorage.getItem('tf:zoom');if(z>=18&&z<=400)H=z;const r=(localStorage.getItem('tf:hrs')||'').split('-').map(Number);if(r.length==2&&r[0]>=0&&r[1]<=24&&r[1]>r[0]){HS=r[0]*60;HE=r[1]*60}}catch(e){}
 const MAP={agendas:'agendas',tasks:'tasks',cats:'categories',hist:'history'},$=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const m2t=m=>p2(Math.floor(m/60))+':'+p2(m%60),t2m=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+const m2t=m=>{m=+m||0;if(m<0)m=0;if(m>1440)m=m%1440;return p2(Math.floor(m/60))+':'+p2(m%60)},t2m=s=>{const[a,b]=s.split(':');return +a*60+ +b};
 const db0=()=>({tasks:[],cats:[],agendas:[],hist:[],pend:[],last:null});
 let sb,user,db=db0(),cur=new Date(),sel=null,timers=[],poll=0,viewMode=(()=>{try{return localStorage.getItem('tf:view')}catch(e){return null}})()||(innerWidth<700?'3':'7');
 const T=id=>db.tasks.find(t=>t.id==id),C=id=>db.cats.find(c=>c.id==id&&!c.deleted);
@@ -1006,7 +1006,7 @@ function saveCat(id){const name=$('g1').value.trim();if(!name)return;
  if(!c){c={id:crypto.randomUUID(),deleted:false,agenda_id:defAg()};db.cats.push(c)}
  const ds=$('gds')&&$('gds').value?$('gds').value:null;
  const de=$('gde')&&$('gde').value?$('gde').value:null;
- Object.assign(c,{name,start_m:free?0:(+$('g2h').value*60+$('g2m').value),end_m:free?1440:(+$('g3h').value*60+$('g3m').value),color:$('g4')?$('g4').value:(c.color||'#e8710a'),days:free?127:dys,date_start:ds,date_end:de});
+ Object.assign(c,{name,start_m:free?0:(parseInt($('g2h').value,10)*60+parseInt($('g2m').value,10)),end_m:free?1440:(parseInt($('g3h').value,10)*60+parseInt($('g3m').value,10)),color:$('g4')?$('g4').value:(c.color||'#e8710a'),days:free?127:dys,date_start:ds,date_end:de});
  if(c.agenda_id===undefined)c.agenda_id=defAg();
  mark('cats',c);$('dg').close();commit()}
 
